@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Aarohi</title>
+<style>
+:root{--pink:#f6a9c5;--deep:#bd4e7c;--pale:#fff0f6;--ink:#67394e}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#fff,#fff0f6 55%,#ffe0ec);font-family:Georgia,serif;color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0}
+#music{position:fixed;right:12px;top:12px;z-index:5;background:#fff9;color:var(--deep);padding:10px 14px;border-radius:24px;box-shadow:0 3px 14px #9d416022}
+.wrap{width:min(680px,92vw);margin:70px auto 30px}.panel{background:#ffffffdf;border:1px solid white;border-radius:26px;padding:clamp(20px,5vw,36px);box-shadow:0 15px 45px #b34c7620;text-align:center}
+.kicker{font:12px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#b66a89}
+h1{font-size:clamp(32px,7vw,48px);font-weight:normal;color:var(--deep);margin:12px 0}h2{font-size:clamp(24px,5vw,34px);font-weight:normal;color:var(--deep);margin:12px 0}
+p{font-size:18px;line-height:1.6}.progress{height:9px;background:#f9dce8;border-radius:20px;overflow:hidden;margin:18px 0 8px}#bar{height:100%;width:0;background:linear-gradient(90deg,#f5a6c2,#c64f83);transition:width .4s}
+#step{font:12px Arial,sans-serif;letter-spacing:1px;color:#ad6b85}.primary,.choice{padding:12px 22px;border-radius:24px;margin:6px;background:linear-gradient(135deg,#e985ad,#c84f83);color:white;box-shadow:0 5px 14px #c84f8330}.choice{background:#fff0f6;color:#9e426c;border:1px solid #f3bfd2;box-shadow:none}.primary:disabled{opacity:.4;cursor:not-allowed}
+.game{margin:18px auto;padding:18px;border-radius:20px;background:#fff5f9;border:1px solid #f8d7e4;max-width:500px}.feedback{min-height:24px;color:#b64c7b;font:14px Arial,sans-serif;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:360px;margin:14px auto}.tile{background:#fff;border:1px solid #f1c4d5;border-radius:14px;padding:14px 5px;font-size:27px;min-height:65px;color:#a84e75}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;margin:15px auto}.mem{height:62px;border-radius:12px;background:#e99cba;color:white;font-size:23px}.mem.open{background:#fff;color:#a84e75;border:1px solid #efbfd1}
+.meter{height:14px;background:#f3d4e0;border-radius:20px;overflow:hidden;margin:14px}.meter span{display:block;height:100%;width:0;background:#cb5d8a;transition:width .15s}
+.bouquet{font-size:clamp(44px,10vw,68px);line-height:1.5;animation:float 2.8s ease-in-out infinite}.cake{font-size:88px;display:inline-block;cursor:pointer;transition:transform .3s}.cake.cut{transform:rotate(-8deg) scale(1.08)}
+.letter{text-align:left;background:#fff9fc;border:1px dashed #e9a7c1;padding:22px;border-radius:18px;line-height:1.8;font-size:18px}
+.small{font:13px Arial,sans-serif;color:#a36b81}footer{text-align:center;font:12px Arial,sans-serif;color:#b77b92;margin:18px}
+@keyframes float{50%{transform:translateY(-9px)}}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media(max-width:420px){.mem{height:55px}.grid{gap:7px}.tile{padding:12px 3px}}
+</style></head>
+<body>
+<button id="music" onclick="toggleMusic()">♫ Music: Off</button>
+<div class="wrap"><main class="panel">
+<div class="kicker">A little birthday adventure</div><h1>For Aarohi 🌷</h1>
+<p>Ten little levels, ten tiny surprises. Complete each mini-game to unlock the next one!</p>
+<div style="font-size:34px;margin:12px">🌸 ✨ 💗 ✨ 🌸</div>
+<div class="progress"><div id="bar"></div></div><div id="step">LEVEL 0 OF 10</div>
+<section id="content"><h2>Your surprise is waiting…</h2><p>Ready to begin the birthday quest?</p><button class="primary" onclick="startQuest()">Start the quest ✨</button></section>
+</main><footer>Made with care · Raj</footer></div>
+<script>
+let level=0, ac=null, musicOn=false, musicTimer=null, noteIndex=0;
+const $=id=>document.getElementById(id);
+function update(){ $('bar').style.width=(level*10)+'%';$('step').textContent=`LEVEL ${level} OF 10`; }
+function startQuest(){level=1;update();render();}
+function unlock(){level++;update();render();}
+function next(){return '<button id="next" class="primary" disabled onclick="unlock()">Unlock next level →</button>';}
+function success(msg='Great job! The next level is unlocked 💗'){let f=$('feedback');if(f)f.textContent=msg;let b=$('next');if(b)b.disabled=false;}
+function render(){
+let c=$('content'),s='';
+switch(level){
+case 1:s=`<div class="kicker">Level 1 · Secret invitation</div><h2>A tiny first challenge 💌</h2><p>Tap the heart itself five times to open your invitation.</p><div class="game"><button aria-label="Tap heart" style="font-size:64px;background:transparent;color:#d85b8d;padding:8px 20px;animation:float 1.8s ease-in-out infinite" onclick="tapHeart()">💗</button><p id="count">0 / 5</p><div class="feedback" id="feedback">Tap the pink heart above 💗</div></div>${next()}`;break;
+case 2:s=`<div class="kicker">Level 2 · Birthday greetings</div><h2>Unscramble the word 🌸</h2><p>Which word is hidden in <b>Y A D H B R T I</b>?</p><div class="game"><button class="choice" onclick="answer(this,false)">Holiday</button><button class="choice" onclick="answer(this,true)">Birthday</button><button class="choice" onclick="answer(this,false)">Daylight</button><div class="feedback" id="feedback"></div></div>${next()}`;break;
+case 3:s=`<div class="kicker">Level 3 · Flower garden</div><h2>Find the matching flowers 💐</h2><p>Tap the two matching flower tiles.</p><div class="grid" id="flowerGrid">${['🌷','🌼','🌹','🌻','🌷','🌺'].map((x,i)=>`<button class="tile" onclick="flowerPick(${i},this)">❔</button>`).join('')}</div><div class="feedback" id="feedback"></div>${next()}`;break;
+case 4:s=`<div class="kicker">Level 4 · Memory moment</div><h2>Remember the pairs 🎀</h2><p>Match all three pairs. Take your time!</p><div class="memory" id="memory"></div><div class="feedback" id="feedback"></div>${next()}`;setTimeout(setupMemory,0);break;
+case 5:s=`<div class="kicker">Level 5 · Birthday greetings</div><h2>A little birthday message 🌷</h2><p>Complete the sentence:</p><div class="game"><p>“Wishing you a day full of…”</p><button class="choice" onclick="answer(this,false)">Deadlines</button><button class="choice" onclick="answer(this,true)">Smiles & lovely surprises</button><button class="choice" onclick="answer(this,false)">Extra homework</button><div class="feedback" id="feedback"></div></div>${next()}`;break;
+case 6:s=`<div class="kicker">Level 6 · Candle moment</div><h2>Make a wish 🕯️</h2><p>Tap the candle itself three times to make your wish.</p><div class="game"><button id="flame" aria-label="Tap candle" onclick="blowCandle()" style="font-size:66px;background:transparent;padding:8px 20px;animation:float 1.8s ease-in-out infinite">🕯️</button><p id="flameCount">0 / 3</p><div class="feedback" id="feedback">Tap the candle above ✨</div></div>${next()}`;break;
+case 7:s=`<div class="kicker">Level 7 · Cake cutting</div><h2>Time for cake! 🎂</h2><p>Tap the cake to make the first cut.</p><div class="game"><div id="cake" class="cake" onclick="cutCake()">🎂</div><div class="feedback" id="feedback">Your birthday cake is ready!</div></div>${next()}`;break;
+case 8:s=`<div class="kicker">Level 8 · Birthday wishes</div><h2>Choose a little wish 💗</h2><p>Which wish should we send into the universe?</p><div class="game"><button class="choice" onclick="answer(this,true)">More happy moments ✨</button><button class="choice" onclick="answer(this,true)">New adventures 🌈</button><button class="choice" onclick="answer(this,true)">All of these, always 💐</button><div class="feedback" id="feedback"></div></div>${next()}`;break;
+case 9:s=`<div class="kicker">Level 9 · A little poetry</div><h2>Unlock your shayari 🌷</h2><p>Put the four words in the right order:</p><div class="game"><p style="font-size:23px">“memories · lovely · May · bloom”</p><button class="choice" onclick="answer(this,false)">May bloom lovely memories</button><button class="choice" onclick="answer(this,true)">May lovely memories bloom</button><div class="feedback" id="feedback"></div></div>${next()}`;break;
+case 10:s=`<div class="kicker">Level 10 · The final surprise</div><h2>One last little challenge 💌</h2><p>Tap the three stars in order: 1, 2, then 3.</p><div class="game"><div class="grid" style="grid-template-columns:repeat(3,1fr)"><button class="tile" onclick="starTap(1)">⭐</button><button class="tile" onclick="starTap(2)">⭐</button><button class="tile" onclick="starTap(3)">⭐</button></div><div class="feedback" id="feedback"></div></div>${next()}`;break;
+case 11:s=`<div class="kicker">You did it · All levels complete</div><h2>Happy Birthday, Aarohi! 🎉</h2><div class="bouquet">💐🌷🌸🌹💐</div><p>May your day be as lovely as the smiles you bring, filled with warmth, laughter and little moments worth remembering.</p><h2>A wish for you 💗</h2><p>May every new day bring you something to look forward to, every dream find its way closer, and every year leave you with beautiful memories.</p><div class="game"><h2>A little shayari 🌷</h2><p>May lovely memories bloom,<br>May your dreams find their way.<br>May every year bring happiness,<br>And brighter moments every day.</p></div><div class="letter"><div style="text-align:center;font-size:26px;color:#bd4e7c">A little letter for you 💌</div><p>Dear Aarohi,</p><p>Happy Birthday! I hope this new year of your life brings you peace, happiness, confidence and lots of reasons to smile. Keep being yourself, keep chasing the things that make you happy, and never stop making beautiful memories.</p><p>I wanted to make something a little different for your birthday, so I put together this small adventure with a few surprises along the way. I hope it made your day feel a little more special.</p><p>Wishing you a lovely birthday and an amazing year ahead.</p><p style="text-align:right">With warm wishes,<br><b>Raj</b> 🌸</p></div>`;break;
+default:s='<h2>Happy Birthday! 💗</h2>';
+}
+c.innerHTML=s;
+}
+function tapHeart(){window.h=(window.h||0)+1;$('count').textContent=window.h+' / 5';if(window.h>=5){$('feedback').textContent='Invitation opened! 💌';success('Invitation opened! 💌');}}
+function answer(el,ok){if(ok){el.classList.add('correct');success();}else{el.classList.add('wrong');let f=$('feedback');f.textContent='Not quite—try another one 😊';setTimeout(()=>el.classList.remove('wrong'),300);}}
+let flowerFirst=null,flowerDone=false;
+function flowerPick(i,b){if(flowerDone||b.disabled)return;let vals=['🌷','🌼','🌹','🌻','🌷','🌺'];b.textContent=vals[i];b.disabled=true;if(flowerFirst===null){flowerFirst={i,b};return;}if(vals[i]===vals[flowerFirst.i]){flowerDone=true;success('A perfect match! 🌷');}else{let old=flowerFirst;b.disabled=false;setTimeout(()=>{old.b.textContent='❔';old.b.disabled=false;b.textContent='❔';b.disabled=false;},650);flowerFirst=null;}}
+let memValues=['🌸','🌷','💗','🌸','💗','🌷'],memFirst=null,memLock=false,memMatches=0;
+function setupMemory(){let arr=[...memValues].sort(()=>Math.random()-.5);$('memory').innerHTML=arr.map((v,i)=>`<button class="mem" data-v="${v}" onclick="memoryPick(this)">?</button>`.replace('？','')).join('');}
+function memoryPick(b){if(memLock||b.classList.contains('open')||b.disabled)return;b.textContent=b.dataset.v;b.classList.add('open');if(!memFirst){memFirst=b;return;}if(memFirst.dataset.v===b.dataset.v){memFirst.disabled=b.disabled=true;memFirst=null;memMatches++;if(memMatches===3)success('All pairs matched! 🎀');}else{memLock=true;let a=memFirst;memFirst=null;setTimeout(()=>{a.textContent=b.textContent='?';a.classList.remove('open');b.classList.remove('open');memLock=false;},700);}}
+let flameN=0;function blowCandle(){if(flameN>=3)return;flameN++;$('flameCount').textContent=flameN+' / 3';$('feedback').textContent=flameN===3?'Wish made! May it be a lovely one ✨':'Lovely! Tap the candle '+(3-flameN)+' more time'+(3-flameN===1?'':'s')+' 🕯️';if(flameN===3){$('flame').textContent='✨';success('Wish made! May it be a lovely one ✨');}}
+function cutCake(){$('cake').classList.add('cut');$('cake').textContent='🍰';success('The cake is cut! Save a slice for yourself 🎂');}
+let starN=0;function starTap(n){if(n===starN+1){starN++;if(starN===3)success('All stars aligned! Your final letter is ready ⭐');else $('feedback').textContent=`Lovely! ${3-starN} more to go.`;}else{$('feedback').textContent='Start with the left star, then go in order 😊';starN=0;}}
+/* Soft original piano + music-box style background, synthesized in-browser. */
+function toggleMusic(){
+ if(musicOn){clearInterval(musicTimer);if(ac)ac.suspend();musicOn=false;$('music').textContent='♫ Music: Off';return;}
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC){$('music').textContent='Music unavailable';return;}
+ if(!ac)ac=new AC();ac.resume();musicOn=true;$('music').textContent='♫ Music: On';
+ const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880.00,698.46,523.25,659.25,783.99,987.77,880.00,783.99,698.46,587.33];
+ const chords=[261.63,329.63,392.00,329.63,293.66,349.23,440.00,349.23];
+ function tone(freq,when,duration,volume,type){
+   const osc=ac.createOscillator(),gain=ac.createGain();
+   osc.type=type;osc.frequency.setValueAtTime(freq,when);
+   gain.gain.setValueAtTime(.0001,when);
+   gain.gain.exponentialRampToValueAtTime(volume,when+.035);
+   gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+   osc.connect(gain);gain.connect(ac.destination);osc.start(when);osc.stop(when+duration+.03);
+ }
+ function play(){
+   const t=ac.currentTime,idx=noteIndex%melody.length;
+   tone(melody[idx],t,1.15,.025,'sine');                 // delicate music-box note
+   tone(chords[idx%chords.length]/2,t,.95,.012,'triangle'); // warm soft piano-like bass
+   if(idx%2===0) tone(chords[(idx+2)%chords.length],t+.08,1.35,.009,'sine');
+   noteIndex++;
+ }
+ play();musicTimer=setInterval(play,1050);
+}
+</script></body></html>
